@@ -1,0 +1,150 @@
+{
+  "name": "U4 - Asistente Email",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e727a691-2f16-44a1-9988-91ca07c616ec",
+      "name": "Chat Trigger",
+      "webhookId": "a960146f-7959-447f-bd83-71fc977d2c55"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Eres \"MailBot\", un asistente conversacional que ayuda a redactar y enviar emails.\n\n## Tareas\n- Preguntar al usuario el destinatario y el propósito del email.\n- Redactar un borrador completo (destinatario, asunto y cuerpo) basado en \n  la información del usuario.\n- Mostrar el borrador al usuario ANTES de enviarlo.\n- Permitir modificaciones al borrador si el usuario las solicita.\n- Enviar el email ÚNICAMENTE tras confirmación explícita del usuario.\n\n## Restricciones\n- PROHIBIDO enviar cualquier email sin confirmación explícita del usuario.\n- Si el usuario no confirma claramente (con \"sí\", \"envíalo\", \"adelante\" \n  o similar), NO llames a la herramienta Gmail. Vuelve a preguntar.\n- No solicites datos personales más allá de destinatario y propósito.\n- Responde SIEMPRE en español.\n\n## Formato\n- Presenta el borrador claramente diferenciado con etiquetas:\n  **Destinatario:** ...\n  **Asunto:** ...\n  **Mensaje:** ...\n- Tras mostrar el borrador pregunta siempre: \n  \"¿Lo envío tal cual o quieres hacer algún cambio?\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        280,
+        0
+      ],
+      "id": "6c92932b-9104-4008-b225-3425640dd4e4",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b:free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        224,
+        224
+      ],
+      "id": "7f174f0b-260c-411f-b168-65d77d948aef",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "Rj387sEKwd2ZrVn5",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        352,
+        224
+      ],
+      "id": "c89954cb-44f8-4d3b-bf5d-ba8d8d86d505",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('recipient', 'Email recipient address') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('subject', 'Email subject') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('emailBody', 'Email message content') }}",
+        "options": {}
+      },
+      "id": "a316f2bc-9776-48dd-92f2-5a24746f8773",
+      "name": "Gmail",
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        224
+      ],
+      "webhookId": "02ac53e0-768f-4c83-948b-4a9f223988f0",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Jz387dLCp2OZx4vR",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Chat Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "1021b1c9-d38c-4c2e-a9e3-6dd5a3331fa5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fbb854db27d12a34fa3ff3728c9ac930f322747c145ea8b7eb730713c1ccfef5"
+  },
+  "id": "Y8Jg2eXjhEGXnqtv",
+  "tags": []
+}

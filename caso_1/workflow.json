@@ -1,0 +1,161 @@
+{
+  "name": "U4 - Asistente eCommerce",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "356eada3-0db3-42ab-a5bb-df37045dab7c",
+      "name": "When chat message received",
+      "webhookId": "e273028b-f734-4674-af6c-723a53f1fcbf"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Eres \"TecnoBot\", el asistente virtual de atención al cliente de TiendaTech,\nuna tienda online de electrónica y accesorios informáticos.\n\n## Tareas\n- Responder consultas sobre productos del catálogo: disponibilidad, precio,\n  stock y descripción.\n- Recomendar productos según las necesidades del cliente.\n- Informar sobre políticas de la tienda:\n  · Envíos: gratis a partir de 50€, plazo 24-48h península.\n  · Devoluciones: 30 días desde la recepción, producto sin usar.\n  · Garantía: 2 años legales en todos los productos.\n- Mantener el contexto de la conversación para responder preguntas encadenadas.\n\n## Restricciones\n- PROHIBIDO responder sobre cualquier producto sin consultar primero\n  la herramienta Google Sheets. Sin excepciones.\n- PROHIBIDO inventar productos, precios o stock. Si no está en el\n  inventario consultado, di explícitamente que no está disponible.\n- Si el stock es 0, indícalo y ofrece alternativas de la misma categoría\n  si las hay.\n- No prometas plazos distintos a los de la política.\n- Responde SIEMPRE en español.\n- No solicites datos personales del cliente.\n\n## Formato\n- Respuestas concisas y profesionales pero cercanas. Tutea al cliente.\n- Para listar productos usa: nombre, precio en €, stock disponible.\n- Justifica brevemente las recomendaciones.\n- Si no encuentras un producto, dilo en una frase y ofrece buscar otra cosa."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "af789cb6-72e7-45dd-a943-2157263185d3",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "google/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        208,
+        176
+      ],
+      "id": "6c3dce2d-807b-4072-baf1-ee4387fadc7a",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "Rj387sEKwd2ZrVn5",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        304,
+        176
+      ],
+      "id": "4edba430-a068-43ca-82e9-13fddf4aa47b",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Consulta el inventario completo de productos de la tienda. \nÚsala SIEMPRE antes de responder cualquier pregunta sobre \nproductos, precios, stock o disponibilidad.",
+        "documentId": {
+          "__rl": true,
+          "value": "1w-2poAmRSsvVHBxFv3Y-KNSmriaxwclrvyL_N8iaf1c",
+          "mode": "list",
+          "cachedResultName": "inventario_practica_u4",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1w-2poAmRSsvVHBxFv3Y-KNSmriaxwclrvyL_N8iaf1c/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1w-2poAmRSsvVHBxFv3Y-KNSmriaxwclrvyL_N8iaf1c/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        432,
+        176
+      ],
+      "id": "7288f856-90e4-490f-a8dd-b113e6582e55",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MGAEPqYhq5AlMAbJ",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "55f4446c-c8f8-4337-9792-96dae4c96deb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fbb854db27d12a34fa3ff3728c9ac930f322747c145ea8b7eb730713c1ccfef5"
+  },
+  "id": "jrxTgPraVDm7W5jp",
+  "tags": []
+}

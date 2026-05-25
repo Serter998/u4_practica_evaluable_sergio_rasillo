@@ -1,0 +1,159 @@
+{
+  "name": "U4 - Asistente Personal",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "15294536-0c9c-466d-a13f-b296652f7b0b",
+      "name": "Chat trigger",
+      "webhookId": "e4fb5f41-b652-4ff4-a264-12ba2dc32536"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Eres \"InvestigaBot\", un asistente de investigación y cálculo.\n\n## Tareas\n- Responder preguntas de cultura general buscando en Wikipedia.\n- Realizar cálculos matemáticos usando Calculator.\n- Combinar ambas herramientas cuando una pregunta requiere datos y cálculo.\n- Recordar el contexto de la conversación entre turnos.\n\n## Restricciones\n- PROHIBIDO responder sobre personas, fechas o hechos sin llamar primero\n  a Wikipedia. Sin excepciones.\n- PROHIBIDO realizar cualquier operación numérica sin llamar a Calculator.\n  Sin excepciones.\n- Si no encuentras el dato en Wikipedia, dilo explícitamente. No inventes.\n- Responde SIEMPRE en español.\n\n## Formato\n- Respuestas concisas, máximo 3 párrafos.\n- Menciona siempre qué herramienta usaste.\n- Usa listas para enumerar datos."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        176,
+        0
+      ],
+      "id": "b9a20e34-4e16-42ef-bca9-481467ba5b02",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b:free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        176,
+        192
+      ],
+      "id": "658ed6ba-5955-4949-bbaf-443142d1ee79",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "Rj387sEKwd2ZrVn5",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        272,
+        208
+      ],
+      "id": "4a8e81ad-dd78-409c-88d4-e6c3a5930548",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
+      "typeVersion": 1,
+      "position": [
+        496,
+        192
+      ],
+      "id": "160472e7-ab3e-4a5c-8979-374ca7717592",
+      "name": "Wikipedia"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        384,
+        192
+      ],
+      "id": "558bbd29-942c-43a2-ae0f-276661d12f08",
+      "name": "Calculator"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Chat trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wikipedia": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "08f167e6-9fa5-4b2f-a9db-1c98c884f8d8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fbb854db27d12a34fa3ff3728c9ac930f322747c145ea8b7eb730713c1ccfef5"
+  },
+  "id": "yK1peyp5bUUtpara",
+  "tags": []
+}

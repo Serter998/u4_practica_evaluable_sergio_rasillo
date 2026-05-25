@@ -1,0 +1,212 @@
+Delivered-To: sergio04.trabajo04@gmail.com
+Received: by 2002:a05:622a:5b8d:b0:513:5e5:f704 with SMTP id ec13csp2885055qtb;
+        Mon, 25 May 2026 10:46:28 -0700 (PDT)
+X-Received: by 2002:a05:7300:641a:b0:2ea:ed3e:13b7 with SMTP id 5a478bee46e88-30449024d0bmr7230495eec.7.1779731188323;
+        Mon, 25 May 2026 10:46:28 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1779731188; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=SQuAMLW+0H8f8k77fzcz0dDznScBY+Tn4/svnNrITXS7oZoWU2Em34lGIj510TS56j
+         yTC0w4FrxHoJmJwIlFOjBT/AXu+8QZ5ZhbgeIrcxM90PWCEGz/b0Z68M0df5tbuIXCdZ
+         X8XfhYFD2F3Kz9pJRkQ6LqfWaS++D6yWSrBpnS+tTiTvinVu0loesaccX1viVxhwGCoL
+         Ig1P5ULKexCXVkCkeBmDmWPaGopHYf0E94Uq9ZJ/e+bcNGApr1bHcaOrR8Nd+AzWx97u
+         7MVQEm6i5Pe5ubkBMwNkP7PfdJv+vH87Ux4jjizo8RBr4I3iMFaTK4mceOvKLRV3eV8j
+         rb9w==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=oCKJKAHHguoVUCI7CXN+DXtxG4FeKQuRR0eWDD9mQLc=;
+        fh=iqXf8BHohAvoaEsOr9aV1uvRlsuhzKeAxIFKAoBHYaM=;
+        b=P/yv91tsYaS2kJymHYcVqaNSmUJczzXdYP0nsHxJuCQGBYGesgJWmyMQFiaDDBHtxr
+         L3LU6kvc0eEza+4lOfjJEvi6Jzr32GJ0C03QQ6XYaEyccsHOMXh+pbvFDoxdnAWB1amD
+         tgvuDs1iNtYpoGgeI9QrVJcWDr0gF79fUUHdL09W05YZ9V1zcDV8gtz1413Enj9jlOAe
+         NQoQ3vNbIA0r90UhEAlFMImK83YdD1C3I2t1OdVnnP1MCPA6G9Lv0sD+A+sbL7EJRdAU
+         MajhfwWW/a3WFSqId7sAOyl6iS+q1tYBlc59PrJSNwYwHdGiUv3odIUUZc2X4IL62ruR
+         Z1xA==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20251104 header.b="I/htz++/";
+       arc=pass (i=1);
+       spf=pass (google.com: domain of serterrf77@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=serterrf77@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <serterrf77@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 5a478bee46e88-3045224db42sor3865976eec.27.2026.05.25.10.46.28
+        for <sergio04.trabajo04@gmail.com>
+        (Google Transport Security);
+        Mon, 25 May 2026 10:46:28 -0700 (PDT)
+Received-SPF: pass (google.com: domain of serterrf77@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20251104 header.b="I/htz++/";
+       arc=pass (i=1);
+       spf=pass (google.com: domain of serterrf77@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=serterrf77@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; t=1779731188; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Ra7VE6f48B1VhsvOJmXbWe5JbmQ7AEatAlElRyrny+xksZU1sRRGEkifBKUpmfxZb3
+         uvjRDMnCMZMr6uXkNYuoyWsWAW4oQln6xMBkIFaKF3xhN8LZcGq8OVmXAILMqukFV2Or
+         X0VMJOabyRmE+WEv7kf5zY4q76JWIVLZDr0GnxqXchp82HiFRqnQgPYdaR5RQR1wPkYt
+         67SAj3aYARZ8BxMA5905plvte5pb+KP7QrB75CeMlH4bbLd8O/FaMBfsDHQYgAWj7yZ5
+         Z4Uo1X2wcw64+ZnRLsTsYg4rNNNg7ZZG/Xx+FlzNugmlPMXnVPCZswoYHaygcBZdd/D2
+         Xq7w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=oCKJKAHHguoVUCI7CXN+DXtxG4FeKQuRR0eWDD9mQLc=;
+        fh=iqXf8BHohAvoaEsOr9aV1uvRlsuhzKeAxIFKAoBHYaM=;
+        b=kMCOYlpQecUFuKYFpG8zFMLimmkAbiWaosPnU5QCfwNPaa88SgpXIK1cKrShPzljYa
+         M0MdHm8wHlhIdjCI03RYZLL9Yqai0YRlmcCy3PWslJpLxe0XQ9zAiB9VAiqXvLckFOX0
+         8Kg4CB6hU1UyjSdqYcxfK1UYo2gtQ5C1II6lteJLCxWCdSd0EqQUBCLDS4jr+5CCCW84
+         /ptVe+M+X9P+QdAMF+b9OwrkG68fOCEru/utgajqnxZdz46I7NyINtwvCm/voPFl1uLT
+         31uWuoVPhhRrblAMO60+5LkQZNnwi+jRNzuzkLMCzLVNnVd9bzsBqcIgsq7nTe1+ja6O
+         wvVg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20251104; t=1779731188; x=1780335988; dara=google.com;
+        h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=oCKJKAHHguoVUCI7CXN+DXtxG4FeKQuRR0eWDD9mQLc=;
+        b=I/htz++/T2o6QNOs4MCDPnpmxJcvEMBSFQwyE5jLRsoWQeqKnaASs1I6cVHRx/pWV5
+         gdTV5lhGxG8xCNPOX/D3lRJzjo0wCw9Foe2704xGUk5OrQoPHQ+EU6SlPSas6ZnTrjYF
+         zjObZk0Idzs9NeConGNjrlgyCNESTrD3rH0HKKN1U7Edub+CesupJ+PZt/hv3J869zpv
+         gEP5wdhT6X9LQCjI/7sVZBo6hM3NghQwTyrCimEES/mZIRazxnoUFjmvtMdgQ0WzYy6D
+         BYAAh/3P81FnDk7RwkKu73RzYySigg41Bkmu2VMdhPa8P31go0+X2+zkqthFuHLO0/nT
+         1q1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1779731188; x=1780335988;
+        h=to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=oCKJKAHHguoVUCI7CXN+DXtxG4FeKQuRR0eWDD9mQLc=;
+        b=i3kmseUNf9RLowK93aB2GoUsZrQdKafacNZ4uQpjsSzu6mnVM5OijXsyxPdOANc+F+
+         ibQpHwaP3ZRkH1RPotWhPB5PEtVWkyLOHf+4H0d3BBYBT8bg046/zrMNOcKXRq4LAgPd
+         b7UhCu+AfbFQO18FkDq/8R+e3jzk1Kr4rzVPfni/mGEtz+NJr6yF4+8BjEMsGgWE8WQE
+         uhTs8j4VzUHaiimkeYVvyM1i6Zpkym85jsQ6AIJ0rU61z15LwZDsPyFwUyIwu+J9Th5w
+         U+pHbLGVM0zVJFBAH0HT3uPLH3L+Lf10dUmiKVzChOVFMHYxs9XxnVpYBPjM0Uxc7Sgy
+         8h7g==
+X-Gm-Message-State: AOJu0Yyq93HhcUXBC9uG5hR0xgqihaOQOvBfDsKsGK0c07NI1LEYHHon
+	jH2bsmRbUyQuZ8fsbKHvFtZ/LT5bBa0ab0oQt+4W4UJc50tFEsPYYyszlrW0RweMMAezxK3Qhk0
+	pKsdEMaaK4z7xX0bvx8DOQAi1b9sOi0SwWA==
+X-Gm-Gg: Acq92OH5IC9v5iEVkfA0AazwPLtHTzGc70FlOZpusDr6shJv+keSVto/x0vy97ciYBy
+	bbIfp74iK7kib4t1L6LvYrKiWF/FSYAHGWSt+YXgaeUmA1qXfM17g02FitWdD6L9Uk3bUOhPv+R
+	xQQ0W/CF2mofcQNaBSTNmm6d9svtyBn5PEmbv1DBarPWV5/I4jeP1mIg4kzqoUFnZqXJNWdVz5K
+	/Nyh+9SueRXLC2r/7tcdrHGM0QSbFPiTRHxeopOZnLYOExsOD8Tin2HWW6mAL5/fwcUSm8n6QNB
+	r0uekAU=
+X-Received: by 2002:a05:7301:e89:b0:2dd:c066:bf7 with SMTP id
+ 5a478bee46e88-3044905b431mr6730556eec.11.1779731187695; Mon, 25 May 2026
+ 10:46:27 -0700 (PDT)
+Received: from 498586711441 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 25 May 2026 10:46:26 -0700
+Received: from 498586711441 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 25 May 2026 10:46:26 -0700
+MIME-Version: 1.0
+From: Serter <serterrf77@gmail.com>
+Date: Mon, 25 May 2026 10:46:26 -0700
+X-Gm-Features: AVHnY4LzAxaafG-jl5wBd7zoWQIlAp3wfcHoLVy-BlDEAdz87YMbQz1rcPixxwE
+Message-ID: <CA+1NaBVavwX_GuAm=amM-U-w1wfeKFVCOALTdfNzBrza5wxZsQ@mail.gmail.com>
+Subject: =?UTF-8?Q?Aviso_de_ausencia_=E2=80=93_26_de_mayo_de_2026?=
+To: sergio04.trabajo04@gmail.com
+Content-Type: multipart/alternative; boundary="0000000000003d02df0652a7f5fd"
+
+--0000000000003d02df0652a7f5fd
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+ My form
+
+Estimado/a Jefe, Le escribo para informarle que, debido a que me encuentro
+enfermo, no podr=C3=A9 presentarme en la oficina ma=C3=B1ana 26 de mayo de =
+2026.
+Agradezco su comprensi=C3=B3n y quedar=C3=A9 atento/a a cualquier asunto ur=
+gente que
+pueda requerir mi intervenci=C3=B3n de forma remota. Saludos cordiales, [Tu
+Nombre]
+Approve
+<https://serter.app.n8n.cloud/webhook-waiting/21/a316f2bc-9776-48dd-92f2-5a=
+24746f8773?approved=3Dtrue&signature=3D2a7d882dafeecd9380364dccb1761903887e=
+e2a410883f04b87427aebdfcc283>
+Automated with n8n
+<https://n8n.io/?utm_source=3Dn8n-internal&utm_medium=3Dsend-and-wait&utm_c=
+ampaign=3Dfbb854db27d12a34fa3ff3728c9ac930f322747c145ea8b7eb730713c1ccfef5>
+
+--0000000000003d02df0652a7f5fd
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+<html lang=3D"en">
+
+<head>
+	<meta charset=3D"UTF-8">
+	<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D1=
+.0">
+	<title>My form</title>
+</head>
+
+<body style=3D"font-family:Arial,sans-serif;font-size:12px;background-color=
+:#fbfcfe;margin:0;padding:0">
+	<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" style=3D"backgro=
+und-color:#fbfcfe;border:1px solid #dbdfe7;border-radius:8px">
+		<tr>
+			<td align=3D"center" style=3D"padding:24px 0">
+				<table width=3D"448" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" s=
+tyle=3D"width:100%;max-width:448px;background-color:#ffffff;border:1px soli=
+d #dbdfe7;border-radius:8px;padding:24px">
+					<tr>
+						<td style=3D"text-align:center;padding-top:8px;font-family:Arial,sans=
+-serif;font-size:14px;color:#7e8186">
+							<p style=3D"white-space:pre-line">Estimado/a Jefe,
+
+Le escribo para informarle que, debido a que me encuentro enfermo, no podr=
+=C3=A9 presentarme en la oficina ma=C3=B1ana 26 de mayo de 2026. Agradezco =
+su comprensi=C3=B3n y quedar=C3=A9 atento/a a cualquier asunto urgente que =
+pueda requerir mi intervenci=C3=B3n de forma remota.
+
+Saludos cordiales,
+[Tu Nombre]</p>
+						</td>
+					</tr>
+					<tr>
+						<td align=3D"center" style=3D"padding-top:12px">
+								<a href=3D"https://serter.app.n8n.cloud/webhook-waiting/21/a316f2bc=
+-9776-48dd-92f2-5a24746f8773?approved=3Dtrue&amp;signature=3D2a7d882dafeecd=
+9380364dccb1761903887ee2a410883f04b87427aebdfcc283" target=3D"_blank" style=
+=3D"display:inline-block;text-decoration:none;background-color:#ff6d5a;colo=
+r:#fff;padding:12px 24px;font-family:Arial,sans-serif;font-size:14px;font-w=
+eight:600;border-radius:6px;min-width:120px;margin:12px 2px 0 2px">Approve<=
+/a>
+						</td>
+					</tr>
+				</table>
+
+			=09
+				<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" =
+style=3D"margin-bottom:24px">
+					<tr>
+						<td style=3D"border-top:0px solid #dbdfe7"></td>
+					</tr>
+				</table>
+
+			=09
+				<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" =
+style=3D"text-align:center;color:#7e8186;font-family:Arial,sans-serif;font-=
+size:12px">
+					<tr>
+						<td>
+							<a href=3D"https://n8n.io/?utm_source=3Dn8n-internal&amp;utm_medium=
+=3Dsend-and-wait&amp;utm_campaign=3Dfbb854db27d12a34fa3ff3728c9ac930f322747=
+c145ea8b7eb730713c1ccfef5" target=3D"_blank" style=3D"color:#7e8186;text-de=
+coration:none">Automated with
+								n8n</a>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</body>
+
+</html>
+=09
+
+--0000000000003d02df0652a7f5fd--
